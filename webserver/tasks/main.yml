@@ -1,0 +1,25 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for webserver
+- name: Update all packages to their latest version
+  ansible.builtin.apt:
+    name: '*'
+    state: latest
+- name: Install apache (state=present is optional)
+  ansible.builtin.apt:
+    name: "{{package_name}}"
+    state: present
+- name: Start service httpd, if not started
+  ansible.builtin.service:
+    name: "{{package_name}}"
+    state: started
+- name: Enable service httpd, and not touch the state
+  ansible.builtin.service:
+    name: "{{package_name}}"
+    enabled: yes
+- name: Copy index html file to clients
+  ansible.builtin.copy:
+    src: index.html
+    dest: /var/www/html
+  notify:
+    - Restart server # Restart service to catch any changes on the website

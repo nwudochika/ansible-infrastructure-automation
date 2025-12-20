@@ -1,0 +1,17 @@
+# PLAY 1
+- name: Install Apache
+  hosts: ubuntu-clients
+  roles:
+    - webserver
+
+# PLAY 2
+- name: Install Git on ubuntu-clients
+  hosts: ubuntu-clients
+  roles:
+    - GIT
+
+# PLAY 3
+- name: Display my name on all hosts
+  hosts: all
+  roles:
+    - display
