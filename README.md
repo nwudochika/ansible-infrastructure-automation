@@ -1,6 +1,8 @@
 # Ansible Infrastructure Automation
 This repository demonstrates practical Ansible automation skills, progressing from ad-hoc commands and multi-play playbooks to a fully structured, reusable Ansible role. The project focuses on applying real-world configuration management practices using Ansible.
 
+![Ansible Infrastructure Automation IMAGE](./images/Ansible%20Infrastructure%20Automation.png)
+
 # Project Overview
 - Set up 1 Ansible Controller (Ubuntu)
 
